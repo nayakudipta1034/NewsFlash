@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>NewsFlash RSS</title></head>
+<body>
+    <h1>🗞️ Latest News from RSS</h1>
+    <div id="news"></div>
+    <script>
+        fetch('http://localhost:5000/news')
+        .then(res => res.json())
+        .then(data => {
+        data.forEach(item => {
+            const div = document.createElement('div');
+            div.innerHTML = `<h3>${item[0]}</h3><p>${item[1]}</p><a href="${item[2]}" target="_blank">Read more</a><hr>`;
+            document.getElementById('news').appendChild(div);
+        });
+        });
+    </script>
+</body>
+</html>
